@@ -34,7 +34,9 @@ rules make code resolvable in one search instead of five.
   disambiguates `users/diff.ts` from `orders/diff.ts` sits at the top of the file; the
   search hit is at line 300. Put the context in the symbol (`formatDurationMs`), not the
   folder. Exception: rigid, absolute conventions where the path carries the meaning
-  (e.g. every contract file exporting `Input`/`Output`).
+  (e.g. every contract file exporting `Input`/`Output`). This is a rule about what the
+  name must carry, not an argument against folders: precisely because names stay
+  self-contained, folders are free to do their real job — grouping (see section 2).
 - **One concept, one spelling.** Pick `organizationId` or `orgId` and use it everywhere;
   every synonym splits every future search in half. Reuse existing vocabulary in the
   codebase you are editing rather than introducing near-synonyms.
@@ -47,7 +49,30 @@ rules make code resolvable in one search instead of five.
   `billing-plan-config.ts`, not `config.ts`. (`index.ts` is acceptable only as a
   thin re-export entry point.)
 
-## 2. Types are the documentation agents can't skip
+## 2. Names disambiguate; folders organize
+
+None of the rules above are a reason to flatten the repo. A directory listing is the
+first search an agent runs — `ls src/` should read as a map of the system, not a wall
+of filenames. Self-contained names and a real folder structure are complements, not
+alternatives.
+
+- **Group files into domain subfolders.** A flat directory of 40 well-named files fails
+  the same way a 2,000-line file does: every listing returns everything, and nothing
+  shows which files form a subsystem. Apply the one-concept-one-home rule one level up:
+  each subsystem gets a folder named after it, and a new file goes into the folder whose
+  question it answers, not the source root. Roughly a dozen entries per folder is the
+  point to start asking whether a subsystem is hiding in there.
+- **Folder names follow the same rules as filenames**: domain words, never bare roles.
+  `billing/`, `auth/`, `ingest/` — not `utils/`, `helpers/`, `common/`, or `misc/`.
+- **Split by feature or layer, not by syntax kind.** Folders like `commands/`, `http/`,
+  `output/` keep each concept's files together and let imports flow one direction;
+  folders like `interfaces/`, `classes/`, `constants/` scatter every concept across the
+  tree so no single listing answers any question.
+- **Folders group; they still don't disambiguate.** Moving `diff.ts` into `users/` does
+  not fix its name — the exported symbol is still `diffUserObjects`, per section 1.
+  Structure and naming solve different problems; do both.
+
+## 3. Types are the documentation agents can't skip
 
 - **Brand your primitive IDs.** `z.string().brand<'UserId'>()` (TS) or newtypes (Rust).
   A `transferOwnership(userId: string, orgId: string)` signature makes argument
@@ -61,7 +86,7 @@ rules make code resolvable in one search instead of five.
   uses to self-correct. `OrgScopedDb` explains itself; `Ctx2` does not. Avoid `any`: every
   `any` is a spot where the compiler goes silent and the agent is back to guessing.
 
-## 3. Say it where the search lands
+## 4. Say it where the search lands
 
 - **One-line doc comment on every export**, stating the sharpest constraint the code
   itself can't show (units, timezone, "source time, not insert time", ownership).
@@ -88,7 +113,8 @@ rules make code resolvable in one search instead of five.
   well-named modules; if a reader lands in it from a search, every line should point them
   one hop from the real implementation. Burying the implementation of several concepts in
   one large file makes every search for any of them land on the same wall of code.
-  Split until each question-sized concept has one named home, then stop: a helper
+  Split until each question-sized concept has one named home — filed in its subsystem's
+  folder (section 2), not dropped at the source root — then stop: a helper
   meaningful only inside one concept belongs inline, and a file per tiny function
   fragments one answer across several reads. The test runs both ways: a module that
   answers many unrelated questions is holding more than one concept.
@@ -105,3 +131,5 @@ rules make code resolvable in one search instead of five.
 4. Do all log/error strings exist verbatim in the source?
 5. Did anything change behavior without changing its name?
 6. When code moved, is it gone from where it came from?
+7. Is every new file inside the folder for its subsystem — and does `ls` on that folder
+   (and on the source root) still read as a map, not a wall of filenames?
