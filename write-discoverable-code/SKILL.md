@@ -34,9 +34,8 @@ rules make code resolvable in one search instead of five.
   disambiguates `users/diff.ts` from `orders/diff.ts` sits at the top of the file; the
   search hit is at line 300. Put the context in the symbol (`formatDurationMs`), not the
   folder. Exception: rigid, absolute conventions where the path carries the meaning
-  (e.g. every contract file exporting `Input`/`Output`). This is a rule about what the
-  name must carry, not an argument against folders: precisely because names stay
-  self-contained, folders are free to do their real job — grouping (see section 2).
+  (e.g. every contract file exporting `Input`/`Output`). Folders still group related
+  files (section 2); they just don't carry the name's context.
 - **One concept, one spelling.** Pick `organizationId` or `orgId` and use it everywhere;
   every synonym splits every future search in half. Reuse existing vocabulary in the
   codebase you are editing rather than introducing near-synonyms.
@@ -49,15 +48,14 @@ rules make code resolvable in one search instead of five.
   `billing-plan-config.ts`, not `config.ts`. (`index.ts` is acceptable only as a
   thin re-export entry point.)
 
-## 2. Names disambiguate; folders organize
+## 2. Folders are the map
 
-Nothing above is a reason to flatten the repo. Self-contained names free folders from
-disambiguation duty — they don't make them useless. A directory listing is the first
-look an agent gets at an unfamiliar codebase, and it should read as a map of the
-system: a flat directory of dozens of files, however well named each one is, answers
-no question at all. Group related files into folders following whatever organizing
-principle fits the codebase, and keep the context in the symbol regardless — moving a
-file into a folder doesn't fix a generic name.
+A directory listing is the first search in an unfamiliar codebase, and it should read
+as a map of the system. Group related files into folders — by feature, domain, or
+layer, whichever organizing principle the codebase already follows — so each listing
+shows a handful of named areas rather than every file at once. Folders carry the
+grouping; context still lives in the symbol (section 1), so a name should make sense
+even when quoted without its path.
 
 ## 3. Types are the documentation agents can't skip
 
@@ -117,5 +115,5 @@ file into a folder doesn't fix a generic name.
 4. Do all log/error strings exist verbatim in the source?
 5. Did anything change behavior without changing its name?
 6. When code moved, is it gone from where it came from?
-7. Are new files grouped into folders with related code, rather than piling up in a
-   flat directory?
+7. Does each new file sit in a folder alongside related code, and does the listing
+   still read as a map of the system?
