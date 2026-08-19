@@ -51,26 +51,13 @@ rules make code resolvable in one search instead of five.
 
 ## 2. Names disambiguate; folders organize
 
-None of the rules above are a reason to flatten the repo. A directory listing is the
-first search an agent runs — `ls src/` should read as a map of the system, not a wall
-of filenames. Self-contained names and a real folder structure are complements, not
-alternatives.
-
-- **Group files into domain subfolders.** A flat directory of 40 well-named files fails
-  the same way a 2,000-line file does: every listing returns everything, and nothing
-  shows which files form a subsystem. Apply the one-concept-one-home rule one level up:
-  each subsystem gets a folder named after it, and a new file goes into the folder whose
-  question it answers, not the source root. Roughly a dozen entries per folder is the
-  point to start asking whether a subsystem is hiding in there.
-- **Folder names follow the same rules as filenames**: domain words, never bare roles.
-  `billing/`, `auth/`, `ingest/` — not `utils/`, `helpers/`, `common/`, or `misc/`.
-- **Split by feature or layer, not by syntax kind.** Folders like `commands/`, `http/`,
-  `output/` keep each concept's files together and let imports flow one direction;
-  folders like `interfaces/`, `classes/`, `constants/` scatter every concept across the
-  tree so no single listing answers any question.
-- **Folders group; they still don't disambiguate.** Moving `diff.ts` into `users/` does
-  not fix its name — the exported symbol is still `diffUserObjects`, per section 1.
-  Structure and naming solve different problems; do both.
+Nothing above is a reason to flatten the repo. Self-contained names free folders from
+disambiguation duty — they don't make them useless. A directory listing is the first
+look an agent gets at an unfamiliar codebase, and it should read as a map of the
+system: a flat directory of dozens of files, however well named each one is, answers
+no question at all. Group related files into folders following whatever organizing
+principle fits the codebase, and keep the context in the symbol regardless — moving a
+file into a folder doesn't fix a generic name.
 
 ## 3. Types are the documentation agents can't skip
 
@@ -113,8 +100,7 @@ alternatives.
   well-named modules; if a reader lands in it from a search, every line should point them
   one hop from the real implementation. Burying the implementation of several concepts in
   one large file makes every search for any of them land on the same wall of code.
-  Split until each question-sized concept has one named home — filed in its subsystem's
-  folder (section 2), not dropped at the source root — then stop: a helper
+  Split until each question-sized concept has one named home, then stop: a helper
   meaningful only inside one concept belongs inline, and a file per tiny function
   fragments one answer across several reads. The test runs both ways: a module that
   answers many unrelated questions is holding more than one concept.
@@ -131,5 +117,5 @@ alternatives.
 4. Do all log/error strings exist verbatim in the source?
 5. Did anything change behavior without changing its name?
 6. When code moved, is it gone from where it came from?
-7. Is every new file inside the folder for its subsystem — and does `ls` on that folder
-   (and on the source root) still read as a map, not a wall of filenames?
+7. Are new files grouped into folders with related code, rather than piling up in a
+   flat directory?
