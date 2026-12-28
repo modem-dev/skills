@@ -1,6 +1,6 @@
 # Modem skills
 
-Agent skills from [Modem](https://modem.dev).
+Agent skills from [Modem](https://modem.ai).
 
 ## Skills
 
@@ -8,7 +8,7 @@ Agent skills from [Modem](https://modem.dev).
 
 Rules for writing code that coding agents (and humans) can find through plain-text search: distinctive names, precise types, comments where search lands, and concept-named modules.
 
-Distilled from Modem’s [How coding agents read your code](https://modem.dev/blog/how-coding-agents-read-your-code) post and the experiments behind it. This is skill **v4** from those runs.
+Distilled from Modem’s [How coding agents read your code](https://modem.ai/blog/how-coding-agents-read-your-code) post and the experiments behind it. This is skill **v4** from those runs.
 
 ## Install
 
@@ -23,10 +23,6 @@ cp -R write-discoverable-code .claude/skills/
 ```
 
 Or clone this repo and point your harness at the skill path you want.
-
-## Experiment data
-
-Methodology, generated codebases, and run results live in the private [`code-writing-data`](https://github.com/modem-dev/code-writing-data) repo.
 
 ## License
 
